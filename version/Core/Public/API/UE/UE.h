@@ -139,7 +139,7 @@ struct FText
 		for (int i = 0; i < 3; ++i)
 			NativeCall<void, FText*>(&values[i], f, texts[i]);
 		struct { FArgumentValue* Data; int Num; int Max; } args{ values, 3, 3 };
-		static NativeFunction f2{ "FText.Format(const FText&,const TArray<FFormatArgumentValue,FDefaultAllocator>&)" };
+		static NativeFunction f2{ "FText.Format(const FText&,const TArray<FFormatArgumentValue,TSizedDefaultAllocator<32>>&)" };
 		NativeCall<FText*, FText*, FText*, void*>(nullptr, f2, result, Fmt, &args);
 		static NativeFunction f3{ "FFormatArgumentValue.~FFormatArgumentValue" };
 		for (FArgumentValue& value : values)

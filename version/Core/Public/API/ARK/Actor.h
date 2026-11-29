@@ -2825,7 +2825,7 @@ struct AShooterPlayerController : ABasePlayerController
 	void ClientShowCharacterCreationUI_Implementation(bool bShowDownloadCharacter) { static NativeFunction f{ "AShooterPlayerController.ClientShowCharacterCreationUI_Implementation" }; NativeCall<void, bool>(this, f, bShowDownloadCharacter); }
 	AActor* SpawnActor(FString* blueprintPath, float spawnDistance, float spawnYOffset, float ZOffset, bool bDoDeferBeginPlay) { static NativeFunction f{ "AShooterPlayerController.SpawnActor" }; return NativeCall<AActor*, FString*, float, float, float, bool>(this, f, blueprintPath, spawnDistance, spawnYOffset, ZOffset, bDoDeferBeginPlay); }
 	bool GiveItem(TArray<UPrimalItem*>* outItems, FString* blueprintPath, int quantityOverride, float qualityOverride, bool bForceBlueprint, bool bAutoEquip, float MinRandomQuality) { static NativeFunction f{ "AShooterPlayerController.GiveItem(TArray<UPrimalItem*,TSizedDefaultAllocator<32>>&,const FString&,int,float,bool,bool,float)" }; return NativeCall<bool, TArray<UPrimalItem*>*, FString*, int, float, bool, bool, float>(this, f, outItems, blueprintPath, quantityOverride, qualityOverride, bForceBlueprint, bAutoEquip, MinRandomQuality); }
-    bool GiveFast(FName* blueprintPath, int quantityOverride, float qualityOverride, bool bForceBlueprint, float MinRandomQuality) { static NativeFunction f{ "AShooterPlayerController.GiveFast" }; return NativeCall<bool, FName*, int, float, bool, float>(this, f, blueprintPath, quantityOverride, qualityOverride, bForceBlueprint, MinRandomQuality); }
+	bool GiveFast(FName* blueprintPath, int quantityOverride, float qualityOverride, bool bForceBlueprint, float MinRandomQuality) { static NativeFunction f{ "AShooterPlayerController.GiveFast" }; return NativeCall<bool, FName*, int, float, bool, float>(this, f, blueprintPath, quantityOverride, qualityOverride, bForceBlueprint, MinRandomQuality); }
 	bool GiveSlotItem(FString* blueprintPath, int slotNum, int quantityOverride) { static NativeFunction f{ "AShooterPlayerController.GiveSlotItem" }; return NativeCall<bool, FString*, int, int>(this, f, blueprintPath, slotNum, quantityOverride); }
 	bool GiveSlotItemNum(int masterIndexNum, int slotNum, int quantityOverride) { static NativeFunction f{ "AShooterPlayerController.GiveSlotItemNum" }; return NativeCall<bool, int, int, int>(this, f, masterIndexNum, slotNum, quantityOverride); }
 	bool GiveItemNum(int masterIndexNum, int quantityOverride, float qualityOverride, bool bForceBlueprint) { static NativeFunction f{ "AShooterPlayerController.GiveItemNum" }; return NativeCall<bool, int, int, float, bool>(this, f, masterIndexNum, quantityOverride, qualityOverride, bForceBlueprint); }
@@ -8105,7 +8105,7 @@ struct ADroppedItemEgg : ADroppedItem
 	BitFieldValue<bool, unsigned __int32> bIsEggTooHot() { static NativeBitField f{ "ADroppedItemEgg.bIsEggTooHot" }; return { this, f }; }
 	BitFieldValue<bool, unsigned __int32> bIsEggTooCold() { static NativeBitField f{ "ADroppedItemEgg.bIsEggTooCold" }; return { this, f }; }
 
-	// Functions 
+	// Functions
 
 	void UpdateEgg(float DeltaSeconds) { static NativeFunction f{ "ADroppedItemEgg.UpdateEgg" }; NativeCall<void, float>(this, f, DeltaSeconds); }
 	void Tick(float DeltaTime) { static NativeFunction f{ "ADroppedItemEgg.Tick" }; NativeCall<void, float>(this, f, DeltaTime); }
@@ -8745,7 +8745,7 @@ struct AShooterProjectile : AActor
 {
 	static UClass* StaticClass() { static NativeStaticClass f{ "AShooterProjectile.StaticClass" }; return NativeCall<UClass*>(nullptr, f); }
 	TWeakObjectPtr<AActor>& DamageCauserField() { static NativeFieldOffset f{ "AShooterProjectile.DamageCauser" }; return *GetNativePointerField<TWeakObjectPtr<AActor>*>(this, f); }
-	// Functions 
+	// Functions
 
 	static UClass* GetPrivateStaticClass() { static NativeStaticClass f{ "AShooterProjectile.GetPrivateStaticClass" }; return NativeCall<UClass*, const wchar_t*>(nullptr, f, nullptr); }
 };

@@ -614,11 +614,11 @@ struct  UStructProperty : UProperty
 };
 
 template<typename InTCppType> struct TPropertyTypeFundamentals {};
-template<typename InTCppType, class TInPropertyBaseClass> 
+template<typename InTCppType, class TInPropertyBaseClass>
 struct TProperty : public TInPropertyBaseClass, public TPropertyTypeFundamentals<InTCppType> {};
 template<typename InTCppType> struct TUObjectPropertyBase : public TProperty<InTCppType, UObjectPropertyBase> {};
 
-struct UObjectProperty : TUObjectPropertyBase<UObject*> { 
+struct UObjectProperty : TUObjectPropertyBase<UObject*> {
 	static UClass* StaticClass() { static NativeStaticClass f{ "UObjectProperty.StaticClass" }; return NativeCall<UClass*>(nullptr, f); }
 	static UClass* GetPrivateStaticClass() { return StaticClass(); }
 	void ExportTextItem(FString* ValueStr, const void* PropertyValue, const void* DefaultValue, UObject* Parent, int PortFlags, UObject* ExportRootScope) { static NativeFunction f{ "UObjectPropertyBase.ExportTextItem" }; NativeCall<void, FString*, const void*, const void*, UObject*, int, UObject*>(this, f, ValueStr, PropertyValue, DefaultValue, Parent, PortFlags, ExportRootScope); }

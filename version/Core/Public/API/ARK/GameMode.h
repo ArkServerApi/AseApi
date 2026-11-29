@@ -86,7 +86,7 @@ struct UWorld : UObject
 		unsigned __int32 bTransactional : 1;
 		unsigned __int32 bCreateFXSystem : 1;
 	};
-	
+
 	TArray<TSubclassOf<AActor>> & ActorsClassesAllowedToSaveField() { static NativeFieldOffset f{ "UWorld.ActorsClassesAllowedToSave" }; return *GetNativePointerField<TArray<TSubclassOf<AActor>>*>(this, f); }
 	bool& bIsIdleField() { static NativeFieldOffset f{ "UWorld.bIsIdle" }; return *GetNativePointerField<bool*>(this, f); }
 	TArray<TWeakObjectPtr<AActor>> & LocalStasisActorsField() { static NativeFieldOffset f{ "UWorld.LocalStasisActors" }; return *GetNativePointerField<TArray<TWeakObjectPtr<AActor>>*>(this, f); }

@@ -8,7 +8,7 @@
 #include "Offsets.h"
 #include "IBaseApi.h"
 #include "Helpers.h"
-#include <detours.h>
+#include <detours/detours.h>
 
 namespace API
 {

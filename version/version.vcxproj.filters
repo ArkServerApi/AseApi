@@ -496,6 +496,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="version.def" />
-    <None Include="packages.config" />
+    <None Include="vcpkg.json" />
   </ItemGroup>
 </Project>
